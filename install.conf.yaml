@@ -17,6 +17,15 @@
 
 - link:
     ~/.dotfiles: ''
+    # Dotbot compares raw link text, so accept equivalent links via ~/.dotfiles.
+    ~/.config/nvim:
+      create: true
+      path: nvim
+      if: '! test "$HOME/.config/nvim" -ef nvim'
+    ~/.config/starship.toml:
+      create: true
+      path: starship.toml
+      if: '! test "$HOME/.config/starship.toml" -ef starship.toml'
     ~/bin/tamp: bin/tamp
     ~/bin/tc: bin/tc
     ~/.bashrc:
