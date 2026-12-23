@@ -4,37 +4,44 @@
   - [git submodule update --init --recursive, Installing submodules]
   - [vim -es -u vimrc -i NONE -c "PlugInstall" -c "qa", Installing vim plugins]
 
+# Only this link depends on the checkout location. Accept paths with or without a trailing slash.
 - link:
-    ~/.oh-my-zsh:     zsh-extras/oh-my-zsh
-    ~/.zcustom: zsh-extras/zcustom
+    ~/.dotfiles:
+      path: ''
+      relink: true
+      if: '! test "$HOME/.dotfiles" -ef .'
+
+- link:
+    ~/.bashrc: ~/.dotfiles/bashrc
+    ~/.cheat: ~/.dotfiles/cheat
+    ~/.cvsignore: ~/.dotfiles/cvsignore
+    ~/.gitconfig: ~/.dotfiles/gitconfig
+
+    ~/.zshrc: ~/.dotfiles/zshrc
+    ~/.oh-my-zsh: ~/.dotfiles/zsh-extras/oh-my-zsh
+    ~/.zcustom: ~/.dotfiles/zsh-extras/zcustom
+    ~/.zsh-autosuggestions: ~/.dotfiles/zsh-extras/zsh-autosuggestions
     ~/.zfunctions/prompt_pure_setup:
       create: true
-      path: zsh-extras/pure/pure.zsh
-    ~/.zfunctions/async: 
+      path: ~/.dotfiles/zsh-extras/pure/pure.zsh
+    ~/.zfunctions/async:
       create: true
-      path: zsh-extras/pure/async.zsh
-    ~/.zsh-autosuggestions:     zsh-extras/zsh-autosuggestions
+      path: ~/.dotfiles/zsh-extras/pure/async.zsh
 
-- link:
-    ~/.dotfiles: ''
-    # Dotbot compares raw link text, so accept equivalent links via ~/.dotfiles.
+    ~/.tmux: ~/.dotfiles/tmux
+    ~/.tmux.conf: ~/.dotfiles/tmux.conf
+    ~/.vim: ~/.dotfiles/vim
+    ~/.vimrc: ~/.dotfiles/vimrc
     ~/.config/nvim:
       create: true
-      path: nvim
-      if: '! test "$HOME/.config/nvim" -ef nvim'
+      path: ~/.dotfiles/nvim
     ~/.config/starship.toml:
       create: true
-      path: starship.toml
-      if: '! test "$HOME/.config/starship.toml" -ef starship.toml'
-    ~/bin/tamp: bin/tamp
-    ~/bin/tc: bin/tc
-    ~/.bashrc:
-    ~/.tmux:
-    ~/.tmux.conf:
-    ~/.gitconfig:
-    ~/.cheat:
-    ~/.vimrc:
-    ~/.vim:
-    ~/.cvsignore:
-    ~/.zshrc:
+      path: ~/.dotfiles/starship.toml
 
+    ~/bin/tamp:
+      create: true
+      path: ~/.dotfiles/bin/tamp
+    ~/bin/tc:
+      create: true
+      path: ~/.dotfiles/bin/tc
