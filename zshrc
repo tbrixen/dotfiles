@@ -52,8 +52,9 @@ alias mv='mv -iv'
 alias rm='rm -iv'
 alias rmdir='rmdir -v'
 
-amp() {
-  command amp --visibility private "$@"
+alias c='claude'
+cw() {
+  cd /Users/tbrixen/claude-workdir/ && claude
 }
 # save a lot of history
 HISTSIZE=1000000
