@@ -102,5 +102,3 @@ bindkey '^ ' autosuggest-accept
 # On macOS, if the 1Password SSH agent symlink is missing, run once:
 # mkdir -p ~/.1password && ln -s ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock ~/.1password/agent.sock
 export SSH_AUTH_SOCK=~/.1password/agent.sock
-
-eval "$(/Users/tosb/.local/bin/mise activate zsh)" # added by https://mise.run/zsh
