@@ -3,7 +3,9 @@ return {
   keys = {
     {
       "<leader>sB",
-      ":Telescope file_browser path=%:p:h=%:p:h<cr>",
+      function()
+        require("telescope").extensions.file_browser.file_browser({ path = vim.fn.expand("%:p:h") })
+      end,
       desc = "Browse Files",
     },
   },
