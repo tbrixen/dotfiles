@@ -1,10 +1,10 @@
 return {
   "f-person/auto-dark-mode.nvim",
   init = function()
-    vim.opt.background = "light"
+    vim.opt.background = "dark"
   end,
   opts = {
-    update_interval = 3000,
+    update_interval = 1000,
     set_dark_mode = function()
       vim.api.nvim_set_option("background", "dark")
     end,

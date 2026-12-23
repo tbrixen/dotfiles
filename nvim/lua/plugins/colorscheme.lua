@@ -4,7 +4,7 @@ return {
     lazy = false,
     name = "catppuccin",
     opts = {
-      transparent_background = true,
+      transparent_background = false,
       flavour = "auto",
       background = { -- :h background
         light = "latte",
@@ -22,7 +22,8 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "catppuccin",
+      -- The generic name can load Neovim's bundled theme instead of the plugin.
+      colorscheme = "catppuccin-mocha",
     },
   },
   {
