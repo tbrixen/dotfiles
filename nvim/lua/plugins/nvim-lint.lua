@@ -9,10 +9,7 @@ return {
       },
       linters = {
         markdownlint = {
-          args = {
-            "--disable",
-            "MD013",
-          },
+          prepend_args = { "--disable", "MD013" },
         },
       },
     },

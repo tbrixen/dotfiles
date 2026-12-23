@@ -13,7 +13,11 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
   end
 end
 vim.opt.rtp:prepend(lazypath)
-vim.g.python3_host_prog = "/Users/tbrixen/.pyenv/versions/py3nvim/bin/python"
+
+local python = (vim.env.PYENV_ROOT or vim.fn.expand("~/.pyenv")) .. "/versions/py3nvim/bin/python"
+if vim.fn.executable(python) == 1 then
+  vim.g.python3_host_prog = python
+end
 
 require("lazy").setup({
   spec = {
