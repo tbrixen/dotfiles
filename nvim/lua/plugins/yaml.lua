@@ -9,19 +9,15 @@ return {
   },
   {
     "nvim-lualine/lualine.nvim",
-    event = "VeryLazy",
-    opts = function()
-      return {
-        sections = {
-          lualine_x = {
-            {
-              function()
-                return require("yaml_nvim").get_yaml_key()
-              end,
-            },
-          },
-        },
-      }
+    opts = function(_, opts)
+      table.insert(opts.sections.lualine_x, 1, {
+        function()
+          return require("yaml_nvim").get_yaml_key()
+        end,
+        cond = function()
+          return vim.bo.filetype == "yaml"
+        end,
+      })
     end,
   },
 }
