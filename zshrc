@@ -43,6 +43,7 @@ PATH="$PATH:$HOME/.local/bin"
 
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
+eval "$(mise activate zsh)"
 
 alias lg="lazygit"
 alias mkdir='mkdir -pv'
@@ -97,3 +98,5 @@ bindkey '^ ' autosuggest-accept
 
 # Machine-local overrides & secrets (not committed)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+eval "$(/Users/tosb/.local/bin/mise activate zsh)" # added by https://mise.run/zsh
